@@ -33,7 +33,7 @@ def main():
     order_repository = OrderRepository(ORDERS_FILE)
     production_line = ProductionLine()
 
-    sample_controller = SampleController(sample_repository)
+    sample_controller = SampleController(sample_repository, order_repository)
     order_controller = OrderController(order_repository, sample_repository, production_line)
     monitoring_controller = MonitoringController(order_repository, sample_repository)
     release_controller = ReleaseController(order_repository)
