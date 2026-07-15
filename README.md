@@ -1,7 +1,19 @@
-# Data Monitoring Tool
-
 S-semi 반도체 회사의 시료 생산/주문 데이터를 콘솔에서 실시간으로 조회·관리하는
 모니터링 도구입니다.
+
+## 더미 데이터 생성
+
+테스트용 시료/주문 더미 데이터를 `data/samples.json`, `data/orders.json`에 생성하는
+스크립트를 제공합니다.
+
+```bash
+python scripts/generate_dummy_data.py                  # 시료 10개, 주문 20건 생성(기본)
+python scripts/generate_dummy_data.py --samples 30 --orders 100
+python scripts/generate_dummy_data.py --reset           # 기존 데이터를 비우고 새로 생성
+```
+
+기존 데이터가 있으면 이어서 추가되며(ID 중복 없음), 주문 상태는 RESERVED/PRODUCING/
+CONFIRMED/RELEASE/REJECTED 비율로 무작위 분포되고 재고 차감도 함께 반영됩니다.
 
 ## 실행 방법
 
